@@ -3,6 +3,8 @@ services:
   jenkins-master:
     build: ./master
     container_name: jenkins-master
+    group_add:
+      - "115"
     expose:
       - "8080"
     ports:
