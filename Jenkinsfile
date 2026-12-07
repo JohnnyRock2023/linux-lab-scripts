@@ -103,7 +103,7 @@ pipeline {
 
     post {
         success {
-            archiveArtifacts artifacts: '*.rpm, *.deb'
+            archiveArtifacts artifacts: '**/*.rpm, **/*.deb'
             echo 'Build completed successfully!'
         }
         failure {
