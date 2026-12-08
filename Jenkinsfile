@@ -14,6 +14,19 @@ pipeline {
             }
         }
 
+	stage('Static Analysis') {
+	    agent {
+	        docker {
+	            image 'koalaman/shellcheck-alpine:stable'
+	            args '--entrypoint='
+	            reuseNode true
+	        }
+	    }
+	    steps {
+	        sh 'shellcheck --severity=warning count_files.sh'
+	    }
+	}
+
         stage('Test Script') {
             steps {
                 sh 'chmod +x count_files.sh'
