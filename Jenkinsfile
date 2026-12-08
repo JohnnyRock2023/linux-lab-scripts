@@ -144,9 +144,6 @@ pipeline {
             }
         }
         stage('Publish Packages') {
-	    when {
-		anyOf { branch 'main'; buildingTag() }
-	    }
 	    steps {
 		script {
 		    def tag = "v${PACKAGE_VERSION}-${PACKAGE_RELEASE}"
