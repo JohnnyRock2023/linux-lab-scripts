@@ -24,6 +24,7 @@ pipeline {
         PACKAGE_VERSION = '2.0'
         NOTIFY_EMAIL  = 'kutsenkoroma147@gmail.com'
 	SLACK_CHANNEL = '#ci'
+	GITHUB_REPO = 'JohnnyRock2023/linux-lab-scripts' 
     }
 
     stages {
@@ -141,6 +142,33 @@ pipeline {
                 '''
             }
         }
+        stage('Publish Packages') {
+	    when {
+		anyOf { branch 'main'; buildingTag() }
+	    }
+	    steps {
+		script {
+		    def tag   = "v${env.PACKAGE_VERSION}-${env.PACKAGE_RELEASE}"
+		    def files = sh(script: 'ls *.rpm *.deb', returnStdout: true).trim().split('\n')
+
+		    createGitHubRelease(
+		        credentialId: 'github-token',
+		        repository: env.GITHUB_REPO,
+		        tag: tag,
+		        commitish: env.GIT_COMMIT,
+		        generateReleaseNotes: true
+		    )
+
+		    uploadGithubReleaseAsset(
+		        credentialId: 'github-token',
+		        repository: env.GITHUB_REPO,
+		        tagName: tag,
+		        uploadAssets: files.collect { [filePath: it] },
+		        overwrite: true
+		    )
+		}
+    	    }
+	}
     }
 
     post {
