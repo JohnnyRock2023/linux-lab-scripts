@@ -1,9 +1,29 @@
+def notify(String status, String color) {
+    def message = "${status}: ${env.JOB_NAME} #${env.BUILD_NUMBER}\n${env.BUILD_URL}"
+    try {
+        emailext(to: env.NOTIFY_EMAIL,
+                 subject: "[Jenkins] ${status}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: message, attachLog: status != 'SUCCESS')
+    } 
+    catch (e) { 
+        echo "Email failed: ${e.message}" 
+    }
+    try {
+        slackSend(channel: env.SLACK_CHANNEL, color: color, message: message)
+    } 
+    catch (e) {
+        echo "Slack failed: ${e.message}" 
+    }
+}
+
 pipeline {
     agent any
 
     environment {
         PACKAGE_NAME = 'count-files'
         PACKAGE_VERSION = '2.0'
+        NOTIFY_EMAIL  = 'kutsenkoroma147@gmail.com'
+	SLACK_CHANNEL = '#ci'
     }
 
     stages {
@@ -126,9 +146,11 @@ pipeline {
     post {
         success {
             archiveArtifacts artifacts: '*.rpm,*.deb'
+            notify('SUCCESS', 'good')
             echo 'Build completed successfully!'
         }
         failure {
+            notify('FAILURE', 'danger')
             echo 'Build failed!'
         }
         cleanup {
