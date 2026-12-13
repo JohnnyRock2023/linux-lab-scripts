@@ -43,7 +43,7 @@ install -m 755 count_files.sh %{buildroot}%{_bindir}/count_files
 %license LICENSE
 %config(noreplace) %{_sysconfdir}/count_files.conf
 %{_bindir}/count_files
-%{_mandir}/man1/count_files.1
+%{_mandir}/man1/count_files.1*
 
 %changelog
 * Sun Oct 11 2026 Roman Kutsenko <kutsenkoroma147@gmail.com> - 2.0-1
