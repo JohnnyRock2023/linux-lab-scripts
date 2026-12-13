@@ -40,6 +40,7 @@ install -m 644 count_files.1 %{buildroot}%{_mandir}/man1/count_files.1
 install -m 755 count_files.sh %{buildroot}%{_bindir}/count_files
 
 %files
+%license LICENSE
 %config(noreplace) %{_sysconfdir}/count_files.conf
 %{_bindir}/count_files
 %{_mandir}/man1/count_files.1*
