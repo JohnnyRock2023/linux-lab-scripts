@@ -10,10 +10,19 @@
 .idea/
 .vscode/
 
-# Build directories
 build/
 dist/
 
 jenkins/data/
 jenkins/.env
 jenkins/nginx/certs/
+
+*.deb
+*.rpm
+*.buildinfo
+*.changes
+packaging/deb/debian/.debhelper/
+packaging/deb/debian/*.substvars
+packaging/deb/debian/debhelper-build-stamp
+packaging/deb/debian/files
+packaging/deb/debian/count-files/
